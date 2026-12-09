@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# local tooling
+node_modules/
+__pycache__/
+.venv/
+venv/
+
+# downloaded on demand by tools/build-fonts.py (5.7 MB)
+tools/fonts-src/42dotSans-VF.ttf
