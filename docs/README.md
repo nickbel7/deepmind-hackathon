@@ -3,7 +3,7 @@
 Static site (HTML + CSS + a little vanilla JS). No build step, no dependencies.
 
 ```bash
-cd site
+cd docs
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
@@ -16,13 +16,13 @@ python3 -m http.server 8000     # then open http://localhost:8000
 | **Domain**: `og:image` / `og:url` need absolute URLs for link previews to work | the `<meta property="og:...">` block in `<head>` |
 | Analytics | none installed. Every Apply link has `data-cta="hero|bar|final"` for per-button click tracking |
 
-Publish **only this `site/` folder**. The repo root holds internal notes (`Brainstorm.md`) that must not be served.
-Vercel/Netlify: set the root directory to `site`. GitHub Pages can't serve a subfolder from a branch, so use an Actions workflow.
+Publish **only this `docs/` folder**. The repo root holds internal notes (`Brainstorm.md`) that must not be served.
+GitHub Pages: Settings → Pages → deploy from branch `main`, folder `/docs`. Vercel/Netlify: set the root directory to `docs`.
 
 ## Structure
 
 ```
-site/
+docs/
   index.html          all content (hero, about, prizes, apply)
   css/styles.css      tokens + all styling
   js/main.js          navbar, section rail, scroll reveal, countdown (page works without it)

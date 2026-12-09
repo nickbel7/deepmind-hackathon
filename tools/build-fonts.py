@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the web fonts in site/assets/fonts from the sources.
+"""Build the web fonts in docs/assets/fonts from the sources.
 
 Needs:  pip install fonttools brotli
 Run:    python3 tools/build-fonts.py
 
-* W95FA, Bulletin  -> tools/fonts-src/ (both SIL OFL, see site/assets/fonts/LICENSES.md)
+* W95FA, Bulletin  -> tools/fonts-src/ (both SIL OFL, see docs/assets/fonts/LICENSES.md)
 * 42dot Sans (Google Fonts, OFL) is fetched on demand, pinned to the Regular (400) instance.
 Everything is subset to Latin so the whole set stays well under 100 KB.
 """
@@ -15,7 +15,7 @@ from fontTools.varLib import instancer
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = os.path.join(ROOT, "tools", "fonts-src")
-OUT = os.path.join(ROOT, "site", "assets", "fonts")
+OUT = os.path.join(ROOT, "docs", "assets", "fonts")
 os.makedirs(OUT, exist_ok=True)
 
 # Basic Latin, Latin-1, typographic quotes/dashes/ellipsis/bullet, arrows

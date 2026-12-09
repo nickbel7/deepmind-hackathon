@@ -5,8 +5,8 @@
  *   node tools/build-thumb.mjs
  *
  * Output
- *   1. site/assets/img/thumbprint.svg  – standalone file (white + #0053D6, transparent bg)
- *   2. site/index.html                 – inline <svg class="thumb"> injected between the
+ *   1. docs/assets/img/thumbprint.svg  – standalone file (white + #0053D6, transparent bg)
+ *   2. docs/index.html                 – inline <svg class="thumb"> injected between the
  *                                        <!-- thumb:start --> / <!-- thumb:end --> markers.
  *
  * Why inline? So CSS can colour it (--thumb-on / --thumb-alt) and animate it:
@@ -79,18 +79,18 @@ const viewBox = vb.join(' ');
 const inline = `<svg class="thumb" viewBox="${viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${rowsMarkup}</svg>`;
 const file = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" shape-rendering="crispEdges"><g fill="#fff" stroke="#fff" stroke-width="${INK}" stroke-linejoin="miter">${standaloneOn}</g><g fill="#0053D6" stroke="#0053D6" stroke-width="${ALT_INK}">${standaloneAlt}</g></svg>\n`;
 
-fs.mkdirSync(path.join(root, 'site/assets/img'), { recursive: true });
-fs.writeFileSync(path.join(root, 'site/assets/img/thumbprint.svg'), file);
+fs.mkdirSync(path.join(root, 'docs/assets/img'), { recursive: true });
+fs.writeFileSync(path.join(root, 'docs/assets/img/thumbprint.svg'), file);
 
-const htmlPath = path.join(root, 'site/index.html');
+const htmlPath = path.join(root, 'docs/index.html');
 if (fs.existsSync(htmlPath)) {
   const html = fs.readFileSync(htmlPath, 'utf8');
   const re = /(<!-- thumb:start -->)[\s\S]*?(<!-- thumb:end -->)/;
   if (re.test(html)) {
     fs.writeFileSync(htmlPath, html.replace(re, `$1\n${inline}\n$2`));
-    console.log('injected inline svg into site/index.html');
+    console.log('injected inline svg into docs/index.html');
   } else {
-    console.warn('! markers <!-- thumb:start --> / <!-- thumb:end --> not found in site/index.html');
+    console.warn('! markers <!-- thumb:start --> / <!-- thumb:end --> not found in docs/index.html');
   }
 }
 console.log(`thumbprint: ${cells} cells, inline ${(inline.length / 1024).toFixed(1)} KB, file ${(file.length / 1024).toFixed(1)} KB`);

@@ -2,7 +2,7 @@
 /**
  * Generates the "Apply" button artwork and writes it into every
  *   <svg class="btn__bg" data-shape="full|compact"> … </svg>
- * in site/index.html.
+ * in docs/index.html.
  *
  *   node tools/build-button.mjs
  *
@@ -66,7 +66,7 @@ function svg({ w, lens, end }, name) {
   );
 }
 
-const htmlPath = path.join(root, 'site/index.html');
+const htmlPath = path.join(root, 'docs/index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 let count = 0;
 html = html.replace(/<svg class="btn__bg"[^>]*?data-shape="(full|compact)"[^>]*>[\s\S]*?<\/svg>/g, (_, name) => {

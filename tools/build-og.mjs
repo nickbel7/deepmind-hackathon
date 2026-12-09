@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Renders the 1200 x 630 link-preview image (WhatsApp, Slack, iMessage, LinkedIn, X ...)
- * to site/assets/img/og.png, using the site's own fonts, thumbprint and button artwork.
+ * to docs/assets/img/og.png, using the site's own fonts, thumbprint and button artwork.
  *
  *   node tools/build-og.mjs            (needs Google Chrome; set CHROME=/path/to/chrome to override)
  */
@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const site = path.join(root, 'site');
+const site = path.join(root, 'docs');
 const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 // reuse the exact button markup from the page so the card always matches the site
