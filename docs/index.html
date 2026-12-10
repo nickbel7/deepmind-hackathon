@@ -54,6 +54,12 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- Site header: Media Lab far left, MIT far right, both linked. Scrolls away with the hero -->
+  <header class="top">
+    <a class="top__ml" href="https://www.media.mit.edu/"><img src="assets/logos/mit-media-lab-white.svg" width="146.6" height="91.9" alt="MIT Media Lab"></a>
+    <a class="top__mit" href="https://web.mit.edu/"><img src="assets/logos/mit-logo-white.svg" width="536" height="276" alt="MIT"></a>
+  </header>
+
   <!-- Navbar: slides in once the hero's Apply button has scrolled away -->
   <header class="bar" data-bar>
     <a class="brand" href="#top" aria-label="Human Touch, back to top">
@@ -81,7 +87,6 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__top wrap">
         <div class="logos">
-          <img class="logos__ml" src="assets/logos/mit-media-lab-white.svg" width="146.6" height="91.9" alt="MIT Media Lab">
           <img class="logos__gdm" src="assets/logos/google-deepmind-white.svg" width="2485" height="410" alt="Google DeepMind">
           <img class="logos__aha" src="assets/img/aha-logo.svg" width="105" height="81" alt="AHA: Advancing Humans with AI">
         </div>
@@ -191,10 +196,13 @@
   </main>
 
   <footer class="foot wrap">
-    <div class="logos logos--foot">
-      <img class="logos__ml" src="assets/logos/mit-media-lab-white.svg" width="146.6" height="91.9" alt="MIT Media Lab" loading="lazy">
-      <img class="logos__gdm" src="assets/logos/google-deepmind-white.svg" width="2485" height="410" alt="Google DeepMind" loading="lazy">
-      <img class="logos__aha" src="assets/img/aha-logo.svg" width="105" height="81" alt="AHA: Advancing Humans with AI" loading="lazy">
+    <div class="foot__mit">
+      <a class="foot__logo" href="https://web.mit.edu/"><img src="assets/logos/mit-logo-white.svg" width="536" height="276" alt="MIT" loading="lazy"></a>
+      <address>
+        <a href="https://web.mit.edu/"><strong>Massachusetts Institute of Technology</strong></a>
+        77 Massachusetts Avenue, Cambridge, MA, USA
+      </address>
+      <a class="foot__a11y" href="https://accessibility.mit.edu/">Accessibility</a>
     </div>
     <p>Human Touch hackathon, Jan 14 2027</p>
   </footer>

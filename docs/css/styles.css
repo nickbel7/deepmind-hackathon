@@ -58,7 +58,7 @@
   --thumb-h: calc(var(--thumb-w) / .7094);
   --thumb-visible: max(240px, calc(100svh - 500px));                     /* part shown inside the hero */
   --thumb-bleed: max(0px, calc(var(--thumb-h) - var(--thumb-visible)));  /* part that hangs into About */
-  --thumb-opacity: .85;
+  --thumb-opacity: 1;
 }
 
 @media (min-width: 400px) {
@@ -96,7 +96,7 @@
     --bar-h: 72px;
     --thumb-h: min(78svh, 1000px);
     --thumb-w: calc(var(--thumb-h) * .7094);
-    --thumb-bleed: calc(var(--thumb-h) - 38svh);   /* 38% of the viewport stays visible above the fold */
+    --thumb-bleed: calc(var(--thumb-h) - 38svh + var(--s-6));   /* 38% of the viewport stays visible above the fold */
   }
 }
 
@@ -245,6 +245,20 @@ img, svg { display: block; max-width: 100%; }
 }
 .bar.is-on { transform: none; visibility: visible; transition-delay: 0s; }
 
+/* site header: partner marks, Media Lab far left and MIT far right. Static, scrolls away with the hero.
+   The Media Lab file carries ~22% padding, pulled back so the mark sits on the margin. */
+.top {
+  position: absolute; z-index: 5; top: 0; left: 0; right: 0;
+  height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--margin) 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.top__ml { display: block; width: 80px; margin-left: -18px; }
+.top__ml img { display: block; width: 100%; height: auto; }
+.top__mit { display: block; height: 24px; }
+.top__mit img { display: block; height: 100%; width: auto; }
+@media (min-width: 1024px) { .top__ml { width: 120px; margin-left: -26px; } .top__mit { height: 32px; } }
+
 .brand { display: flex; align-items: center; gap: var(--s-2); height: var(--bar-h); }
 @media (min-width: 1024px) { .brand { gap: var(--s-3); } }
 /* the print, turned on its side and bleeding off the left edge */
@@ -297,7 +311,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex; flex-direction: column;
   overflow-x: clip;                        /* the print may bleed off the right edge, and down into About */
 }
-.hero__top { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: var(--s-3); }
+.hero__top { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: calc(var(--bar-h) + var(--s-3)); }
 
 .logos { display: flex; align-items: center; justify-content: center; gap: var(--s-1); }
 .logos { gap: 0; }
@@ -354,7 +368,7 @@ img, svg { display: block; max-width: 100%; }
 /* ---- desktop hero: centred print, corners on the grid ---- */
 @media (min-width: 1024px) {
   .hero { min-height: max(100svh, 640px); }
-  .hero__top { padding-top: var(--s-4); }
+  .hero__top { padding-top: calc(var(--bar-h) + var(--s-4)); }
   .logos__ml  { width: 128px; }
   .logos__gdm { width: 168px; }
   .logos__aha { width: 64px; margin-left: var(--s-4); }
@@ -454,12 +468,16 @@ img, svg { display: block; max-width: 100%; }
   width: calc(100% - 2 * var(--margin));
 }
 .foot p { font-family: var(--f-ui); font-size: var(--t-ui); line-height: var(--lh-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--dim-sm); }
-.logos--foot .logos__ml  { width: 88px; }
-.logos--foot .logos__gdm { width: 112px; }
-.logos--foot .logos__aha { width: 48px; margin-left: var(--s-3); }
+.foot { align-items: flex-start; }
+.foot__mit { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+.foot__logo { display: block; height: 32px; }
+.foot__logo img { display: block; height: 100%; width: auto; }
+.foot address { font-style: normal; font-size: var(--t-body, 16px); line-height: 1.5; color: var(--dim); }
+.foot address strong { display: block; color: var(--white); font-weight: inherit; }
+.foot__a11y { text-decoration: underline; text-underline-offset: .2em; font-family: var(--f-ui); font-size: var(--t-ui); letter-spacing: .16em; text-transform: uppercase; }
 
 @media (min-width: 640px) {
-  .foot { flex-direction: row; justify-content: space-between; }
+  .foot { flex-direction: row; justify-content: space-between; align-items: flex-end; }
 }
 
 @media (min-width: 1024px) {
@@ -484,8 +502,8 @@ img, svg { display: block; max-width: 100%; }
     --t-date: 32px; --t-place: 24px;
     --btn: 28.8px;                       /* 72 px tall */
   }
-  .hero__top { padding-top: var(--s-3); }
-  :root { --thumb-bleed: calc(var(--thumb-h) - 34svh); }
+  .hero__top { padding-top: calc(var(--bar-h) + var(--s-3)); }
+  :root { --thumb-bleed: calc(var(--thumb-h) - 34svh + var(--s-6)); }
   .logos__ml  { width: 96px; }
   .logos__gdm { width: 128px; }
   .logos__aha { width: 56px; margin-left: var(--s-3); }
