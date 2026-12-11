@@ -27,9 +27,12 @@ const page = `<!doctype html><meta charset="utf-8">
   .og { position: relative; width: 1200px; height: 630px; background: #126eff; color: #fff; --u: 1px; --uh: 1px; }
   .og .print { position: absolute; right: -46px; top: 34px; width: 540px; opacity: .8; }
   .og .logos { position: absolute; left: 64px; top: 44px; }
-  .og .logos__ml { width: 108px; } .og .logos__gdm { width: 150px; } .og .logos__aha { width: 52px; margin-left: 24px; }
+  .og .logos { display: flex; align-items: center; gap: 12px; } .og .logos__ml { width: 108px; margin-left: -24px; } .og .logos__mit { width: auto; height: 28px; }
+  .og .aha { height: 44px; width: auto; margin-left: 20px; }
+  .og .sub .gdm { display: block; height: 1.4em; width: auto; }
+  .og .sub span { display: inline-flex; align-items: center; gap: .45em; }
   .og h1 { position: absolute; left: 64px; top: 138px; font-size: 90px; line-height: .9; letter-spacing: .08em; margin: 0; white-space: nowrap; }
-  .og .sub { position: absolute; left: 66px; top: 246px; font-size: 27px; line-height: 1; letter-spacing: .06em; margin: 0; width: 600px; }
+  .og .sub { position: absolute; left: 66px; top: 246px; font-size: 27px; line-height: 1; letter-spacing: .06em; margin: 0; white-space: nowrap; }
   .og .btn { position: absolute; left: 64px; top: 352px; font-size: 30px; }
   .og .dl { position: absolute; left: 66px; top: 450px; font-family: var(--f-ui); font-size: 22px; letter-spacing: -.02em; margin: 0; }
   .og .when { position: absolute; left: 64px; bottom: 44px; margin: 0; font-family: var(--f-pixel); font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
@@ -37,9 +40,9 @@ const page = `<!doctype html><meta charset="utf-8">
 </style>
 <div class="og">
   <img class="print" src="${u('assets/img/thumbprint.svg')}" alt="">
-  <div class="logos"><img class="logos__ml" src="${u('assets/logos/mit-media-lab-white.svg')}" alt=""><img class="logos__gdm" src="${u('assets/logos/google-deepmind-white.svg')}" alt=""><img class="logos__aha" src="${u('assets/img/aha-logo.svg')}" alt=""></div>
+  <div class="logos"><img class="logos__ml" src="${u('assets/logos/mit-media-lab-white.svg')}" alt=""><img class="logos__mit" src="${u('assets/logos/mit-logo-white.svg')}" alt=""><img class="aha" src="${u('assets/img/aha-logo.svg')}" alt=""></div>
   <h1>HUMAN TOUCH</h1>
-  <p class="sub">The Media Lab x Google DeepMind HACKATHON</p>
+  <p class="sub"><span>Sponsored by <img class="gdm" src="${u('assets/logos/google-deepmind-white.svg')}" alt=""></span></p>
   ${btn}
   <p class="dl">DEADLINE Sun. Dec. 27</p>
   <p class="when">Jan 14 2027<br>MIT Media Lab</p>
