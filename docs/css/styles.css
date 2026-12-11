@@ -164,7 +164,6 @@ img, svg { display: block; max-width: 100%; }
   letter-spacing: .16em; text-transform: uppercase; color: var(--dim-sm);
 }
 .eyebrow::before { content: ""; width: var(--s-3); height: 4px; margin-right: var(--s-1); background: var(--white); }  /* one "cell" of the print */
-.eyebrow__num { color: var(--white); }
 
 .h2, .lede { margin-top: var(--s-3); font-size: var(--t-h2); line-height: var(--lh-h2); letter-spacing: .04em; }
 
@@ -237,8 +236,8 @@ img, svg { display: block; max-width: 100%; }
 .bar {
   position: fixed; z-index: 50; top: 0; left: 0; right: 0;
   height: calc(var(--bar-h) + env(safe-area-inset-top, 0px));
-  padding: env(safe-area-inset-top, 0px) var(--margin) 0 0;
-  display: flex; align-items: center; justify-content: space-between;
+  padding: env(safe-area-inset-top, 0px) var(--margin) 0;
+  display: flex; align-items: center; gap: var(--s-1);
   background: var(--blue);
   transform: translateY(-100%); visibility: hidden;
   transition: transform .3s steps(5), visibility 0s linear .3s;
@@ -259,17 +258,13 @@ img, svg { display: block; max-width: 100%; }
 .top__mit img { display: block; height: 100%; width: auto; }
 @media (min-width: 1024px) { .top__ml { width: 120px; margin-left: -26px; } .top__mit { height: 32px; } }
 
-.brand { display: flex; align-items: center; gap: var(--s-2); height: var(--bar-h); }
-@media (min-width: 1024px) { .brand { gap: var(--s-3); } }
-/* the print, turned on its side and bleeding off the left edge */
-.brand__print { position: relative; flex: none; width: calc(var(--bar-h) * .54); height: var(--bar-h); overflow: hidden; }
-.brand__print img {
-  position: absolute; max-width: none;
-  width: calc(var(--bar-h) * .66); height: auto;                     /* rotated, this is the print's height (2/3 of the bar) */
-  left: calc(var(--bar-h) * -.254); top: calc(var(--bar-h) * .035);
-  transform: rotate(90deg); opacity: var(--thumb-opacity);
-}
-.brand__name { font-size: 20px; line-height: 24px; letter-spacing: .08em; padding-top: 2px; }
+.bar__ml { flex: none; display: block; width: 80px; margin-left: -18px; }
+.bar__ml img { display: block; width: 100%; height: auto; }
+.bar .btn { margin-left: auto; }
+@media (min-width: 1024px) { .bar { gap: var(--s-3); } .bar__ml { width: 120px; margin-left: -26px; } }
+.brand { display: flex; align-items: center; height: var(--bar-h); }
+@media (max-width: 359px) { .bar .brand { display: none; } }
+.brand__name { white-space: nowrap; font-size: 20px; line-height: 24px; letter-spacing: .08em; padding-top: 2px; }
 @media (min-width: 1024px) { .brand__name { font-size: 28px; line-height: 32px; } }
 
 /* ==========================================================================
@@ -316,6 +311,7 @@ img, svg { display: block; max-width: 100%; }
 .logos { display: flex; align-items: center; justify-content: center; gap: var(--s-1); }
 .logos { gap: 0; }
 .logos__ml  { width: 88px; height: auto; }    /* box includes ~20% padding on each side, so it is drawn larger to match */
+.logos img { display: block; width: 100%; height: auto; }
 .logos__gdm { width: 112px; height: auto; }
 .logos__aha { width: 48px; height: auto; margin-left: var(--s-3); }
 
@@ -474,6 +470,10 @@ img, svg { display: block; max-width: 100%; }
 .foot__logo img { display: block; height: 100%; width: auto; }
 .foot address { font-style: normal; font-size: var(--t-body, 16px); line-height: 1.5; color: var(--dim); }
 .foot address strong { display: block; color: var(--white); font-weight: inherit; }
+.foot__end { display: flex; flex-direction: column; gap: var(--s-1); align-items: flex-start; }
+@media (min-width: 640px) { .foot__end { align-items: flex-end; text-align: right; } }
+.foot__help { font-family: var(--f-ui); font-size: var(--t-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--dim-sm); }
+.foot__help a { color: var(--white); text-decoration: underline; text-underline-offset: .2em; }
 .foot__a11y { text-decoration: underline; text-underline-offset: .2em; font-family: var(--f-ui); font-size: var(--t-ui); letter-spacing: .16em; text-transform: uppercase; }
 
 @media (min-width: 640px) {
