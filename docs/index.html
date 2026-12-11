@@ -18,6 +18,7 @@
   <meta property="og:image:alt" content="HUMAN TOUCH. The Media Lab x Google DeepMind hackathon, Jan 14 2027.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -62,10 +63,8 @@
 
   <!-- Navbar: slides in once the hero's Apply button has scrolled away -->
   <header class="bar" data-bar>
-    <a class="brand" href="#top" aria-label="Human Touch, back to top">
-      <span class="brand__print" aria-hidden="true"><img src="assets/img/thumbprint.svg" alt=""></span>
-      <span class="brand__name">HUMAN TOUCH</span>
-    </a>
+    <a class="bar__ml" href="https://www.media.mit.edu/"><img src="assets/logos/mit-media-lab-white.svg" width="146.6" height="91.9" alt="MIT Media Lab"></a>
+    <a class="brand" href="#top" aria-label="Human Touch, back to top"><span class="brand__name">HUMAN TOUCH</span></a>
     <a class="btn btn--sm btn--compact" href="https://forms.gle/MRuTFcRgpSR88hbY8" data-cta="bar" aria-label="Apply now">
       <svg class="btn__bg" data-shape="compact" viewBox="0 0 175 80" aria-hidden="true" focusable="false"><path class="sh" transform="translate(5 5)" d="M15 0H155V5H160V10H165V15H170V60H165V65H160V70H155V75H15V70H10V65H5V60H0V15H5V10H10V5H15V0Z"/><g class="face"><path class="fc" d="M15 0H155V5H160V10H165V15H170V60H165V65H160V70H155V75H15V70H10V65H5V60H0V15H5V10H10V5H15V0Z"/><rect class="rd" style="--i:0" x="20" y="10" width="5" height="5"/><rect class="rd" style="--i:0" x="145" y="10" width="5" height="5"/><rect class="rd" style="--i:1" x="10" y="20" width="15" height="5"/><rect class="rd" style="--i:1" x="145" y="20" width="15" height="5"/><rect class="rd" style="--i:2" x="5" y="30" width="20" height="5"/><rect class="rd" style="--i:2" x="145" y="30" width="20" height="5"/><rect class="rd" style="--i:3" x="5" y="40" width="20" height="5"/><rect class="rd" style="--i:3" x="145" y="40" width="20" height="5"/><rect class="rd" style="--i:4" x="10" y="50" width="15" height="5"/><rect class="rd" style="--i:4" x="145" y="50" width="15" height="5"/><rect class="rd" style="--i:5" x="20" y="60" width="5" height="5"/><rect class="rd" style="--i:5" x="145" y="60" width="5" height="5"/></g></svg>
       <span class="btn__label" aria-hidden="true">APPLY</span>
@@ -87,8 +86,8 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__top wrap">
         <div class="logos">
-          <img class="logos__gdm" src="assets/logos/google-deepmind-white.svg" width="2485" height="410" alt="Google DeepMind">
-          <img class="logos__aha" src="assets/img/aha-logo.svg" width="105" height="81" alt="AHA: Advancing Humans with AI">
+          <a class="logos__gdm" href="https://deepmind.google/"><img src="assets/logos/google-deepmind-white.svg" width="2485" height="410" alt="Google DeepMind"></a>
+          <a class="logos__aha" href="https://aha.media.mit.edu/"><img src="assets/img/aha-logo.svg" width="105" height="81" alt="AHA: Advancing Humans with AI"></a>
         </div>
         <h1 class="hero__title" id="hero-title">HUMAN TOUCH</h1>
         <p class="hero__sub">The Media Lab x Google DeepMind <span class="nowrap">HACKATHON</span></p>
@@ -130,7 +129,7 @@
     <!-- ============================== 01 ABOUT ============================== -->
     <section class="section about" id="about" data-spy aria-labelledby="about-title">
       <div class="wrap grid">
-        <p class="eyebrow reveal"><span class="eyebrow__num">01</span>About</p>
+        <p class="eyebrow reveal">About</p>
         <h2 class="lede reveal" id="about-title">Join a team and spend a day building software that uses AI as a thinking partner, so people can go further than they could alone.</h2>
         <div class="block reveal">
           <h3 class="block__label">Goals</h3>
@@ -147,7 +146,7 @@
     <section class="section prizes" id="prizes" data-spy aria-labelledby="prizes-title">
       <div class="wrap grid">
         <div class="prizes__head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">02</span>Prizes</p>
+          <p class="eyebrow">Prizes</p>
           <h2 class="h2" id="prizes-title">$15,000 in prizes</h2>
           <p class="prizes__note">For the top three teams, plus three track awards. One cash prize per team.</p>
         </div>
@@ -175,7 +174,7 @@
     <section class="section apply apply--bg" id="apply" data-spy aria-labelledby="apply-title">
       <div class="wrap apply__layout">
         <div class="apply__inner reveal">
-          <p class="eyebrow"><span class="eyebrow__num">03</span>Apply</p>
+          <p class="eyebrow">Apply</p>
           <h2 class="h2" id="apply-title">Build with a human touch</h2>
           <div class="cta">
             <p class="cta__prize"><span class="cta__amt">$15,000</span> in prizes</p>
@@ -204,7 +203,10 @@
       </address>
       <a class="foot__a11y" href="https://accessibility.mit.edu/">Accessibility</a>
     </div>
-    <p>Human Touch hackathon, Jan 14 2027</p>
+    <div class="foot__end">
+      <p class="foot__help">Questions? <a href="mailto:aha@media.mit.edu">aha@media.mit.edu</a></p>
+      <p>Human Touch hackathon, Jan 14 2027</p>
+    </div>
   </footer>
 
   <script src="js/main.js" defer></script>
