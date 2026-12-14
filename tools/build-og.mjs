@@ -42,7 +42,7 @@ const page = `<!doctype html><meta charset="utf-8">
   <img class="print" src="${u('assets/img/thumbprint.svg')}" alt="">
   <div class="logos"><img class="logos__ml" src="${u('assets/logos/mit-media-lab-white.svg')}" alt=""><img class="logos__mit" src="${u('assets/logos/mit-logo-white.svg')}" alt=""><img class="aha" src="${u('assets/img/aha-logo.svg')}" alt=""></div>
   <h1>HUMAN TOUCH</h1>
-  <p class="sub"><span>Sponsored by <img class="gdm" src="${u('assets/logos/google-deepmind-white.svg')}" alt=""></span></p>
+  <p class="sub"><span>Hackathon sponsored by <img class="gdm" src="${u('assets/logos/google-deepmind-white.svg')}" alt=""></span></p>
   ${btn}
   <p class="dl">DEADLINE Sun. Dec. 27</p>
   <p class="when">Jan 14 2027<br>MIT Media Lab</p>
