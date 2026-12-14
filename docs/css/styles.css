@@ -326,6 +326,9 @@ img, svg { display: block; max-width: 100%; }
 .hero__sub { margin-top: var(--s-2); max-width: 24em; font-size: calc(var(--t-sub) * .75); line-height: calc(var(--lh-sub) * .75); letter-spacing: .06em; text-wrap: balance; }
 .hero__top .cta { margin-top: var(--s-4); }
 
+/* small screens: the tagline sits under the sponsor line (desktop shows it in the bottom-right corner instead) */
+.hero__tag { margin-top: var(--s-3); max-width: 14em; font-family: var(--f-display); font-size: calc(var(--t-h3) + 2px); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .03em; text-wrap: balance; }
+@media (min-width: 1024px) { .hero__tag { display: none; } }
 /* mobile: date + place as a two-column "ticket" row above the button */
 .hero__meta {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter);
@@ -443,14 +446,12 @@ img, svg { display: block; max-width: 100%; }
   font-family: var(--f-display); font-size: calc(var(--t-ui) * 1.4); line-height: var(--lh-ui); letter-spacing: .04em; color: var(--soft);
 }
 
-/* variant A: the venue fills the background, faded and vignetted so the CTA stays the focus */
+/* variant A: the venue fills the background, faded (low opacity) so the CTA stays the focus */
 .apply--bg { display: flex; align-items: center; min-height: 100svh; }
 .apply--bg .apply__inner { position: relative; z-index: 1; }
 .apply--bg .venue { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
 .apply--bg .venue img {
   width: auto; height: 48%; max-width: none; opacity: .2;  /* sized by height so the whole silhouette always fits */
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
-          mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 55%, transparent 100%);
 }
 .apply--bg .venue figcaption { display: none; }
 @media (min-width: 640px) { .apply--bg .venue img { height: 64%; max-width: 96%; object-fit: contain; } }
