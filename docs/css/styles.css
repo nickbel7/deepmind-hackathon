@@ -327,7 +327,7 @@ img, svg { display: block; max-width: 100%; }
 .hero__top .cta { margin-top: var(--s-4); }
 
 /* small screens: the tagline sits under the sponsor line (desktop shows it in the bottom-right corner instead) */
-.hero__tag { margin-top: var(--s-1); max-width: none; font-family: var(--f-display); font-size: calc(var(--t-h3) + 2px); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .03em; text-wrap: balance; }
+.hero__tag { margin-top: var(--s-1); max-width: none; font-family: var(--f-display); font-size: min(calc(var(--t-h3) + 2px), calc((100vw - 56px) / 21.5)); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .03em; white-space: nowrap; }  /* one line: scales down with the screen width */
 .hero__tag + .hero__sub { margin-top: var(--s-2); }
 @media (min-width: 1024px) { .hero__tag { display: none; } .hero__tag + .hero__sub { margin-top: var(--s-2); } }
 /* mobile: date + place as a two-column "ticket" row above the button */
