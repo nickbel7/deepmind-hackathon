@@ -327,8 +327,9 @@ img, svg { display: block; max-width: 100%; }
 .hero__top .cta { margin-top: var(--s-4); }
 
 /* small screens: the tagline sits under the sponsor line (desktop shows it in the bottom-right corner instead) */
-.hero__tag { margin-top: var(--s-3); max-width: 14em; font-family: var(--f-display); font-size: calc(var(--t-h3) + 2px); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .03em; text-wrap: balance; }
-@media (min-width: 1024px) { .hero__tag { display: none; } }
+.hero__tag { margin-top: var(--s-1); max-width: none; font-family: var(--f-display); font-size: calc(var(--t-h3) + 2px); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .03em; text-wrap: balance; }
+.hero__tag + .hero__sub { margin-top: var(--s-2); }
+@media (min-width: 1024px) { .hero__tag { display: none; } .hero__tag + .hero__sub { margin-top: var(--s-2); } }
 /* mobile: date + place as a two-column "ticket" row above the button */
 .hero__meta {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter);
