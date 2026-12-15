@@ -176,6 +176,8 @@ img, svg { display: block; max-width: 100%; }
   letter-spacing: .04em; color: var(--dim-sm);
 }
 .block__strong { color: var(--white); }
+.block--tight { margin-top: var(--s-6); }
+.block__text { margin-top: var(--s-1); font-size: var(--t-h3); line-height: var(--lh-h3); }
 
 .cols3 { display: grid; gap: var(--s-4) var(--gutter); margin-top: var(--s-3); }
 .item { border-top: 1px solid var(--line); padding-top: var(--s-2); }
@@ -396,11 +398,13 @@ img, svg { display: block; max-width: 100%; }
   .hero__top .cta { margin-top: var(--s-4); }
 
   .hero__meta { display: none; }
-  .hero__top { padding-bottom: var(--s-6); }
-  .hero__thumb { position: absolute; margin: 0 0 0 calc(var(--thumb-w) / -2); left: 50%; bottom: calc(var(--thumb-bleed) * -1); width: var(--thumb-w); height: var(--thumb-h); }
-  .hero__thumb .thumb { position: static; width: 100%; margin: 0; }
+  .hero__top { padding-bottom: var(--s-3); }
+  /* the print sits in the flow right under the call to action, so it can never run into it however short the window is.
+     It fills the space left in the hero (at least 42% of the viewport) and hangs on into About */
+  .hero__thumb { position: relative; margin: 0; flex: 1 0 auto; width: 100%; height: auto; min-height: 42svh; }
+  .hero__thumb .thumb { position: absolute; top: 0; left: 50%; width: var(--thumb-w); margin: 0 0 0 calc(var(--thumb-w) / -2); }
 
-  .hero__bottom { display: grid; padding-bottom: var(--s-6); }
+  .hero__bottom { display: grid; position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--s-6); }
   .hero__when  { grid-column: 1 / span 3; }
   .hero__aside { grid-column: 9 / -1; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
   .where { font-size: calc(var(--t-place) - 8px); line-height: calc(var(--t-place) - 8px); }
@@ -508,6 +512,7 @@ img, svg { display: block; max-width: 100%; }
   .section .grid > .lede { grid-column: 4 / 12; }
   .h2, .lede { margin-top: var(--s-4); }
   .block { margin-top: var(--s-12); }
+  .block--tight { margin-top: var(--s-8); }
   .block__label + .cols3 { margin-top: var(--s-4); }
   .cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .prizes .grid { align-items: start; }
@@ -526,6 +531,7 @@ img, svg { display: block; max-width: 100%; }
   }
   .hero__top { padding-top: var(--top-h); }
   :root { --thumb-bleed: calc(var(--thumb-h) - 40svh); }
+  .hero__thumb { min-height: 40svh; }
   .logos__ml  { width: 96px; }
   .logos__gdm { width: 128px; }
   .logos__aha { width: 56px; margin-left: var(--s-3); }
