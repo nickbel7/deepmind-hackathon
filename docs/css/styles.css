@@ -6,12 +6,12 @@
    - Grid: 4 columns (mobile) / 8 (>=640) / 12 (>=1024), max width 1440.
      On desktop, section content starts at column 4: columns 1-3 belong to the section rail.
    - Type: one scale (--t-* / --lh-*), stepped per breakpoint, line-heights on the 8 px grid.
-     W95FA = voice (headlines, statements), Bulletin = data (dates, amounts, button),
+     W95FA = voice + data (headlines, dates, amounts, button), Pixel Operator 8 = descriptions and subtext,
      42dot Sans = small utility text (labels, deadline).
    ========================================================================== */
 
 @font-face { font-family: "W95FA";      src: url("../assets/fonts/w95fa.woff2")      format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Bulletin";   src: url("../assets/fonts/bulletin.woff2")   format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pixel Operator 8"; src: url("../assets/fonts/pixel-operator-8.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "42dot Sans"; src: url("../assets/fonts/42dot-sans.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 /* ---------- Tokens ---------- */
@@ -25,7 +25,7 @@
   --soft: rgba(255, 255, 255, .7);       /* quiet secondary info: city, scroll cue */
 
   --f-display: "W95FA", "Courier New", ui-monospace, monospace;
-  --f-pixel: "Bulletin", "W95FA", ui-monospace, monospace;
+  --f-text: "Pixel Operator 8", "W95FA", ui-monospace, monospace;   /* descriptions: sizes in multiples of 8 px stay crisp */
   --f-ui: "42dot Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* 8-point spacing */
@@ -44,10 +44,11 @@
   --t-h2: 28px;      --lh-h2: 32px;        /* statements, section titles */
   --t-h3: 20px;      --lh-h3: 24px;        /* item names, tagline */
   --t-body: 18px;    --lh-body: 24px;      /* item text */
+  --t-text: 16px;                          /* Pixel Operator 8 descriptions (8 px multiples) */
   --t-ui: 12px;      --lh-ui: 16px;        /* labels (caps) */
   --t-small: 14px;   --lh-small: 24px;     /* deadline */
-  --t-date: 32px;    --t-place: 24px;      /* hero corners (Bulletin) */
-  --t-prize-1: 48px; --t-prize: 32px;      /* prize table amounts (Bulletin) */
+  --t-date: 32px;    --t-place: 24px;      /* hero corners (W95FA) */
+  --t-prize-1: 48px; --t-prize: 32px;      /* prize table amounts (W95FA) */
   --btn: 25.6px;                           /* button font-size -> 64 px tall */
 
   --section-pad: var(--s-12);
@@ -190,7 +191,7 @@ img, svg { display: block; max-width: 100%; }
   --sh: .15625em;                         /* shadow offset = one cell */
   position: relative; display: block; flex: none;
   width: 9.53125em; height: 2.5em;
-  font-family: var(--f-pixel); font-size: var(--btn); line-height: 1; letter-spacing: .05em;
+  font-family: var(--f-display); font-size: var(--btn); line-height: 1; letter-spacing: .05em;
   color: var(--blue);
   -webkit-tap-highlight-color: transparent;
 }
@@ -209,7 +210,7 @@ img, svg { display: block; max-width: 100%; }
   position: absolute; left: 0; top: 0;
   width: calc(100% - var(--sh)); height: calc(100% - var(--sh));
   display: grid; place-items: center; white-space: nowrap;
-  padding: 0 0 .09em .16em;                /* optical centring: compensates Bulletin's trailing letter-spacing and low baseline (measured) */
+  padding: 0 0 .04em 0;                      /* optical centring (W95FA caps sit slightly high) */
   transition: color .12s steps(2);
 }
 .btn:hover .btn__label, .btn:focus-visible .btn__label { color: var(--deep); }
@@ -223,7 +224,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: var(--f-display); font-size: calc(var(--t-ui) * 1.5); line-height: var(--lh-ui); letter-spacing: .04em; color: var(--soft);
 }
 .cta__prize::before, .cta__prize::after { content: ""; align-self: center; width: var(--s-3); height: 4px; background: var(--white); opacity: .5; }  /* print cells framing the line */
-.cta__amt { margin-top: -2px; font-family: var(--f-pixel); font-size: 24px; line-height: 24px; letter-spacing: -.02em; color: var(--white); }
+.cta__amt { margin-top: -2px; font-family: var(--f-display); font-size: 24px; line-height: 24px; letter-spacing: -.02em; color: var(--white); }
 @media (min-width: 1024px) { .cta__amt { font-size: 32px; line-height: 32px; } }
 .deadline {
   margin-top: var(--s-2);
@@ -338,7 +339,7 @@ img, svg { display: block; max-width: 100%; }
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left;
 }
 .hero__meta dt { font-family: var(--f-display); font-size: calc(var(--t-ui) * 1.4); line-height: var(--lh-ui); letter-spacing: .04em; color: var(--soft); }
-.hero__meta dd { margin: var(--s-1) 0 0; font-family: var(--f-pixel); font-size: 20px; line-height: 24px; letter-spacing: -.02em; text-transform: uppercase; }
+.hero__meta dd { margin: var(--s-1) 0 0; font-family: var(--f-display); font-size: 20px; line-height: 24px; letter-spacing: -.02em; text-transform: uppercase; }
 .hero__meta dd span { display: block; font-size: 16px; line-height: 24px; letter-spacing: .02em; color: var(--soft); }
 @media (max-width: 399px) {
   .hero__meta dd { font-size: 16px; } .hero__meta dd span { font-size: 14px; }
@@ -368,10 +369,10 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .hero__bottom { display: none; position: relative; z-index: 1; margin-top: auto; align-items: end; }
-.where { font-family: var(--f-pixel); font-size: var(--t-date); line-height: var(--t-date); letter-spacing: -.02em; }
+.where { font-family: var(--f-display); font-size: var(--t-date); line-height: var(--t-date); letter-spacing: -.02em; }
 .where a > span { display: block; }
 .where a > .where__city { margin-top: var(--s-1); font-size: 16px; line-height: 24px; letter-spacing: .02em; text-transform: uppercase; color: var(--soft); }
-.when { margin-top: var(--s-1); font-family: var(--f-pixel); font-size: var(--t-place); line-height: var(--t-place); letter-spacing: -.02em; }
+.when { margin-top: var(--s-1); font-family: var(--f-display); font-size: var(--t-place); line-height: var(--t-place); letter-spacing: -.02em; }
 .when__d::after { content: ","; }
 
 .tagline { display: none; }
@@ -434,7 +435,7 @@ img, svg { display: block; max-width: 100%; }
 }
 .row__name { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: .03em; }
 .row__desc { display: block; margin-top: var(--s-1); font-size: var(--t-body); line-height: var(--lh-body); color: var(--dim); text-wrap: pretty; }
-.row__amt { font-family: var(--f-pixel); font-size: var(--t-prize); line-height: var(--t-prize); letter-spacing: -.03em; text-align: right; }
+.row__amt { font-family: var(--f-display); font-size: var(--t-prize); line-height: var(--t-prize); letter-spacing: -.03em; text-align: right; }
 .row--1 .row__amt { font-size: var(--t-prize-1); line-height: var(--t-prize-1); }
 .board__group {
   margin: var(--s-6) 0 var(--s-2);
@@ -561,7 +562,7 @@ img, svg { display: block; max-width: 100%; }
     --t-sub: 40px; --lh-sub: 50px;
     --t-h2: 60px; --lh-h2: 70px;
     --t-h3: 40px; --lh-h3: 50px;
-    --t-body: 30px; --lh-body: 40px;
+    --t-body: 30px; --lh-body: 40px; --t-text: 24px;
     --t-ui: 18px; --lh-ui: 25px;
     --t-small: 18px; --lh-small: 30px;
     --t-date: 70px; --t-place: 50px;
@@ -591,7 +592,7 @@ img, svg { display: block; max-width: 100%; }
     --t-sub: 51px; --lh-sub: 64px;
     --t-h2: 77px; --lh-h2: 90px;
     --t-h3: 51px; --lh-h3: 64px;
-    --t-body: 38px; --lh-body: 51px;
+    --t-body: 38px; --lh-body: 51px; --t-text: 32px;
     --t-ui: 22px; --lh-ui: 32px;
     --t-small: 22px; --lh-small: 38px;
     --t-date: 90px; --t-place: 64px;
@@ -611,3 +612,9 @@ img, svg { display: block; max-width: 100%; }
   .tagline { font-size: 51px; line-height: 64px; }
   .cue__arrow { width: 26px; height: 46px; }
 }
+
+/* descriptions and subtext: Pixel Operator 8 (numbers, headlines and labels stay W95FA) */
+.item__text, .prizes__note, .row__desc, .hero__sub, .apply__eligible, .where a > .where__city, .foot address {
+  font-family: var(--f-text); font-size: var(--t-text); letter-spacing: 0; text-transform: none;
+}
+.item__text, .prizes__note, .row__desc { line-height: var(--lh-body); }

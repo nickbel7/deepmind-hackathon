@@ -35,7 +35,7 @@ const page = `<!doctype html><meta charset="utf-8">
   .og .sub { position: absolute; left: 66px; top: 248px; font-size: 23px; line-height: 1; letter-spacing: .06em; margin: 0; white-space: nowrap; }
   .og .btn { position: absolute; left: 64px; top: 352px; font-size: 30px; }
   .og .dl { position: absolute; left: 66px; top: 450px; font-family: var(--f-ui); font-size: 22px; letter-spacing: -.02em; margin: 0; }
-  .og .when { position: absolute; left: 64px; bottom: 44px; margin: 0; font-family: var(--f-pixel); font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+  .og .when { position: absolute; left: 64px; bottom: 44px; margin: 0; font-family: var(--f-display); font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
   .og .btn__bg .rd { animation: none; }
 </style>
 <div class="og">
