@@ -11,7 +11,7 @@ python3 -m http.server 8000     # then open http://localhost:8000
 
 | What | Where |
 | --- | --- |
-| Apply link: `https://forms.gle/MRuTFcRgpSR88hbY8` (final, set 2026-12-09) | `href` of the 3 Apply buttons in `index.html` |
+| Apply buttons go to `apply/` (reCAPTCHA gate); the form link is a Cloudflare secret `FORM_URL` on the `human-touch-apply` Worker (see `worker/README.md`) | `href` of the 3 Apply buttons in `index.html` |
 | **Deadline**: shown as "Sun. Dec. 27" (Dec 27, 2026 is a Sunday; the Figma said "Thu.") | the two `<p class="deadline">` in `index.html` ("Sun, Dec 27") **and** `DEADLINE` in `js/main.js` (drives the "N days left") |
 | **Domain**: `og:image` / `og:url` need absolute URLs for link previews to work | the `<meta property="og:...">` block in `<head>` |
 | Analytics | none installed. Every Apply link has `data-cta="hero|bar|final"` for per-button click tracking |

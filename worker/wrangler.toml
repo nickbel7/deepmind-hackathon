@@ -1,0 +1,5 @@
+name = "human-touch-apply"
+main = "src/index.js"
+account_id = "35f3ffdc08c9dbe7f2a6e26842e6c721"   # Cyborg Psychology
+compatibility_date = "2025-07-18"
+# Secrets (never in this file):  npx wrangler secret put RECAPTCHA_SECRET   and   npx wrangler secret put FORM_URL

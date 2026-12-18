@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apply | Human Touch</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#126eff">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preload" href="../assets/fonts/w95fa.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .gate { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: var(--s-8); }
+    .gate .h2 { margin-top: var(--s-3); }
+    .gate__text { margin-top: var(--s-2); max-width: 28em; font-family: var(--f-text); font-size: var(--t-text); line-height: var(--lh-body); color: var(--dim); }
+    .gate__box { margin-top: var(--s-4); min-height: 78px; }
+    .gate__msg { margin-top: var(--s-3); min-height: 24px; font-family: var(--f-text); font-size: var(--t-text); line-height: 24px; color: var(--white); }
+    .gate__back { margin-top: var(--s-4); font-family: var(--f-display); font-size: calc(var(--t-ui) * 1.4); letter-spacing: .04em; color: var(--soft); text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main class="wrap gate" id="main">
+    <p class="eyebrow">Apply</p>
+    <h1 class="h2">One quick check</h1>
+    <p class="gate__text">Confirm you are human and we will open the application form.</p>
+    <div class="gate__box">
+      <div class="g-recaptcha" data-sitekey="6Lf7BEsuAAAAAGWvVakGotrBrkydH9nJ8UqkdiR3" data-callback="onCaptcha" data-expired-callback="onExpired" data-error-callback="onError"></div>
+    </div>
+    <p class="gate__msg" id="msg" role="status" aria-live="polite"></p>
+    <noscript><p class="gate__text">This check needs JavaScript. Email <a href="mailto:aha@media.mit.edu">aha@media.mit.edu</a> and we will send you the form.</p></noscript>
+    <a class="gate__back" href="../">Back to the site</a>
+  </main>
+
+  <script>
+    // Worker (Cloudflare account: Cyborg Psychology). It returns the form link only after reCAPTCHA passes.
+    var API = 'https://human-touch-apply.cypsy.workers.dev';
+    var msg = document.getElementById('msg');
+    function say(t) { msg.textContent = t; }
+    function onExpired() { say('The check expired. Please tick the box again.'); }
+    function onError() { say('The check could not load. Reload the page, or email aha@media.mit.edu.'); }
+    function onCaptcha(token) {
+      say('Opening the form...');
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok && x.d.url) { window.location.replace(x.d.url); return; }
+          say('That did not work. Please try again.'); grecaptcha.reset();
+        })
+        .catch(function () { say('Could not reach the server. Try again, or email aha@media.mit.edu.'); grecaptcha.reset(); });
+    }
+  </script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+</html>
