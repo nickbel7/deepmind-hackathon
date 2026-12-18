@@ -330,7 +330,7 @@ img, svg { display: block; max-width: 100%; }
 /* small screens: the tagline sits under the sponsor line (desktop shows it in the bottom-right corner instead) */
 .hero__tag { margin-top: var(--s-1); max-width: none; font-family: var(--f-display); font-size: min(calc(var(--t-h3) + 2px), calc((100vw - 32px) / 20.6)); line-height: calc(var(--lh-h3) + 4px); letter-spacing: .02em; margin-inline: -8px; white-space: nowrap; }  /* one line: scales down with the screen width */
 .hero__tag + .hero__sub { margin-top: var(--s-2); }
-@media (max-width: 639px) { .hero__tag + .hero__sub { font-size: min(14px, calc((100vw - 32px) / 20.6 * .95)); line-height: 20px; } }  /* the tagline leads, the sponsor line supports it */
+@media (max-width: 639px) { .hero__tag + .hero__sub { font-size: min(15px, calc((100vw - 48px) / 19)); line-height: 22px; } }  /* the tagline leads, the sponsor line supports it */
 @media (min-width: 1024px) { .hero__tag { display: none; } .hero__tag + .hero__sub { margin-top: var(--s-2); } }
 /* mobile: date + place as a two-column "ticket" row above the button */
 .hero__meta {
@@ -618,3 +618,40 @@ img, svg { display: block; max-width: 100%; }
   font-family: var(--f-text); font-size: var(--t-text); letter-spacing: 0; text-transform: none;
 }
 .item__text, .prizes__note, .row__desc { line-height: var(--lh-body); }
+
+/* pixel drop shadow on the big type: a deeper blue copy, one notch down-right (titles, names, dates, prices) */
+:root { --shadow: max(1px, .035em) max(1px, .035em) 0 var(--deep); }
+.hero__title, .h2, .lede, .item__name, .row__name, .cta__amt, .row__amt, .where, .when, .tagline { text-shadow: var(--shadow); }
+@media (min-width: 640px) { .hero__meta dd { text-shadow: var(--shadow); } }
+@media (prefers-contrast: more) { .hero__title, .h2, .lede, .item__name, .row__name, .cta__amt, .row__amt, .where, .when, .tagline, .hero__meta dd { text-shadow: none; } }
+
+/* FAQ: native <details>, no script. Question = W95FA with the pixel shadow, answer = Pixel Operator */
+.faq__list { margin-top: var(--s-6); border-bottom: 1px solid var(--line); }
+.faq__item { border-top: 1px solid var(--line); }
+.faq__item summary {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3);
+  padding-block: var(--s-3); cursor: pointer; list-style: none;
+  font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: .03em; text-shadow: var(--shadow);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; flex: none; width: 1ch; text-align: center; color: var(--soft); }
+.faq__item[open] summary::after { content: "\2212"; }
+.faq__item summary:hover::after { color: var(--white); }
+.faq__item summary:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+.faq__a { max-width: 36em; padding: 0 var(--s-6) var(--s-3) 0; font-family: var(--f-text); font-size: var(--t-text); line-height: var(--lh-body); color: var(--dim); text-wrap: pretty; }
+.faq__more { padding-top: var(--s-3); padding-bottom: var(--s-3); font-family: var(--f-text); font-size: var(--t-text); line-height: var(--lh-body); color: var(--soft); border-top: 1px solid var(--line); }
+.faq__more a { color: var(--white); text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 1024px) {
+  .faq .grid { align-items: start; }
+  .section .grid > .faq__head { grid-column: 4 / 7; position: sticky; top: calc(var(--bar-h) + var(--s-6)); }
+  .section .grid > .faq__list { grid-column: 7 / -1; margin-top: 0; }
+}
+@media (prefers-contrast: more) { .faq__item summary { text-shadow: none; } }
+
+/* sponsor line: same shadow on the words and on the Google DeepMind logo */
+.hero__sub { text-shadow: var(--shadow); }
+.hero__sub .sub__gdm img { filter: drop-shadow(max(1px, .035em) max(1px, .035em) 0 var(--deep)); }
+@media (prefers-contrast: more) { .hero__sub { text-shadow: none; } .hero__sub .sub__gdm img { filter: none; } }
+
+/* sponsor line: a notch above the other descriptions (phones are set in the rule above) */
+.hero__sub { font-size: calc(var(--t-text) + 4px); }

@@ -29,13 +29,13 @@ const page = `<!doctype html><meta charset="utf-8">
   .og .logos { position: absolute; left: 64px; top: 44px; }
   .og .logos { display: flex; align-items: center; gap: 12px; } .og .logos__ml { width: 108px; margin-left: -24px; } .og .logos__mit { width: auto; height: 28px; }
   .og .aha { height: 44px; width: auto; margin-left: 20px; }
-  .og .sub .gdm { display: block; height: 1.4em; width: auto; }
+  .og .sub .gdm { filter: drop-shadow(1px 1px 0 var(--deep)); display: block; height: 1.4em; width: auto; }
   .og .sub span { display: inline-flex; align-items: center; gap: .45em; }
-  .og h1 { position: absolute; left: 64px; top: 138px; font-size: 90px; line-height: .9; letter-spacing: .08em; margin: 0; white-space: nowrap; }
-  .og .sub { position: absolute; left: 66px; top: 248px; font-size: 23px; line-height: 1; letter-spacing: .06em; margin: 0; white-space: nowrap; }
+  .og h1 { text-shadow: max(1px, .035em) max(1px, .035em) 0 var(--deep); position: absolute; left: 64px; top: 138px; font-size: 90px; line-height: .9; letter-spacing: .08em; margin: 0; white-space: nowrap; }
+  .og .sub { text-shadow: 1px 1px 0 var(--deep); position: absolute; left: 66px; top: 248px; font-size: 23px; line-height: 1; letter-spacing: .06em; margin: 0; white-space: nowrap; }
   .og .btn { position: absolute; left: 64px; top: 352px; font-size: 30px; }
   .og .dl { position: absolute; left: 66px; top: 450px; font-family: var(--f-ui); font-size: 22px; letter-spacing: -.02em; margin: 0; }
-  .og .when { position: absolute; left: 64px; bottom: 44px; margin: 0; font-family: var(--f-display); font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+  .og .when { text-shadow: max(1px, .035em) max(1px, .035em) 0 var(--deep); position: absolute; left: 64px; bottom: 44px; margin: 0; font-family: var(--f-display); font-size: 40px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
   .og .btn__bg .rd { animation: none; }
 </style>
 <div class="og">
